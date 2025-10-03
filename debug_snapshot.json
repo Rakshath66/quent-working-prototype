@@ -1,0 +1,14 @@
+{
+  "snapshot_id": "qlx-debug-snapshot",
+  "jurisdiction": "VARA",
+  "reg_version": "v1.0",
+  "status": "draft",
+  "reviewer": null,
+  "outcomes": [
+    {
+      "obligation_id": "DEBUG-001",
+      "status": "pass",
+      "evidence": []
+    }
+  ]
+}

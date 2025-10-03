@@ -1,0 +1,61 @@
+# SUCCESSFUL SIGNATURE VERIFICATION DEMONSTRATION
+
+This is a demonstration of how the signature verification system works when everything is done correctly.
+
+## The Process
+
+1. **Create data to sign**
+2. **Build signature payload** 
+3. **Sign the payload**
+4. **Verify the signature**
+
+## Expected Result
+
+When everything is done correctly, the signature verification returns `True`, which means the verification endpoint would return HTTP 200 OK with the verification data.
+
+## Key Requirements for Success
+
+- The exact same data must be used for signing and verification
+- No modifications can be made between signing and verification
+- The same keys must be used for both operations
+- The payload building function must work consistently
+
+## HTTP 200 OK Response
+
+When verification succeeds, the API returns:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "json_sha256": "f2ff359ed855683886a0a33150e06eededcaf8643569a2a0a1b7af51adb44154",
+  "anchor_tx": null,
+  "status": "active",
+  "reviewer": {
+    "name": "Demo Reviewer",
+    "license_id": "LIC-12345",
+    "signed_at": "2025-09-27T12:00:00+00:00"
+  },
+  "jurisdiction": "VARA",
+  "reg_version": "1.0",
+  "hashes": {
+    "erb": "hash-value",
+    "results": "hash-value"
+  },
+  "engine_version": "assess-1.0.0"
+}
+```
+
+## Why "signature_invalid" Occurs
+
+The error occurs when there's a mismatch between what was signed and what's being verified. This is a security feature working correctly - it's detecting that the data has been tampered with or modified.
+
+## Solution
+
+To fix the "signature_invalid" error:
+
+1. Ensure no modifications are made to the snapshot between signing and verification
+2. Verify that the same keys are used for both operations
+3. Check that the payload building function works consistently
+4. Add debugging to see exactly what data is being signed vs. verified

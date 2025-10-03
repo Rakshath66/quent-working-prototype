@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""
+Final test for the 1-byte difference fix
+"""
+
+import os
+import sys
+import json
+import copy
+from pathlib import Path
+
+# Add project root to path
+project_root = Path(__file__).parent
+sys.path.insert(0, str(project_root))
+
+def canonical_json_bytes(obj):
+    """Deterministic JSON encoding: UTF-8, sorted keys, compact separators."""
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+def build_signature_payload_final(snapshot: dict) -> bytes:
+    """Targeted fix for 1-byte difference"""
+    # Create a deep copy to avoid modifying the original
+    snapshot_copy = copy.deepcopy(snapshot)
+    
+    # Targeted fix: Ensure reviewer field is handled correctly
+    if "reviewer" in snapshot_copy:
+        reviewer = snapshot_copy["reviewer"]
+        if reviewer is not None and isinstance(reviewer, dict):
+            # Remove signature_proof if it exists
+            reviewer.pop("signature_proof", None)
+            snapshot_copy["reviewer"] = reviewer
+        else:
+            # If reviewer is None or not a dict, ensure it's a proper dict
+            snapshot_copy["reviewer"] = {}
+    
+    # Remove ALL underscore-prefixed fields (runtime-only fields)
+    for key in list(snapshot_copy.keys()):
+        if key.startswith('_'):
+            del snapshot_copy[key]
+    
+    # Normalize complex fields to signing-time structure
+    # Anchor: Only include chain info
+    if "anchor" in snapshot_copy:
+        if isinstance(snapshot_copy["anchor"], dict):
+            snapshot_copy["anchor"] = {"chain": snapshot_copy["anchor"].get("chain", "sepolia")}
+        else:
+            snapshot_copy["anchor"] = {"chain": "sepolia"}
+    
+    # Revocation: Use consistent structure
+    if "revocation" in snapshot_copy:
+        if isinstance(snapshot_copy["revocation"], dict):
+            # Preserve status but null out runtime fields
+            status = snapshot_copy["revocation"].get("status", "active")
+            snapshot_copy["revocation"] = {
+                "status": status,
+                "revoked_by": None,
+                "reason": None,
+                "ts": None
+            }
+        else:
+            snapshot_copy["revocation"] = {
+                "status": "active",
+                "revoked_by": None,
+                "reason": None,
+                "ts": None
+            }
+    
+    # Ensure deterministic JSON encoding
+    return canonical_json_bytes(snapshot_copy)
+
+def test_final_fix():
+    """Test the final fix"""
+    print("Testing final fix for 1-byte difference...")
+    
+    # Create the exact scenario from the logs
+    snapshot_before_signing = {
+        "snapshot_id": "qlx-7544c94917898aca",
+        "jurisdiction": "VARA",
+        "reg_version": "v1.0",
+        "as_of": "2025-01-15",
+        "input_hashes": [
+            {"filename": "file1.pdf", "sha256": "9552f60df00c6b5d50042a65564744db70343defb8cd66a5b4eccfd45cd2acf5"},
+            {"filename": "file2.pdf", "sha256": "ffede5114b8305798a50881d5e47ebc5683aeb0275ab52c3067b1e0f09bc5524"},
+            {"filename": "file3.docx", "sha256": "efecd6159d30747f67da668172d43274a4c636173ffa28ea0ef2138cbceb5fb7"}
+        ],
+        "outcomes": [{"obligation_id": f"VARA-{i:03d}", "status": "pass", "evidence": []} for i in range(1, 16)],
+        "flags": {"stablecoin": False, "custody": False, "shariah": False, "sanctions": False},
+        "reviewer": {
+            "name": "Demo Reviewer",
+            "license_id": "DEV-123",
+            "key_id": "test-key-1",
+            "reviewer_pubkey": "test-pubkey-b64",
+            "signed_at": "2025-01-15T10:00:00Z",
+            "attestation_text": "Test attestation"
+        },
+        "engine_version": "assess-1.0.0",
+        "plaintext_expanded": False,
+        "revocation": {"status": "active", "revoked_by": None, "reason": None, "ts": None},
+        "attestation": {
+            "tee": {
+                "ok": False,
+                "image_hash": "sha384:dummy",
+                "notes": "PoC software boundary only",
+                "ts": None,
+                "attestation_report": None,
+                "vendor": None,
+                "policy": {"allowlist_id": "poc-allowlist", "kms_release": False}
+            }
+        },
+        "anchor": {"chain": "sepolia", "tx": None},
+        "status": "draft",  # Before signing
+        "hashes": {"erb": "test-erb-hash", "results": "test-results-hash"},
+        "_overrides": [{"test": "override"}]  # Runtime field
+    }
+    
+    print("1. Building signature payload (BEFORE signing)...")
+    signing_payload = build_signature_payload_final(snapshot_before_signing)
+    print(f"   Signing payload size: {len(signing_payload)} bytes")
+    
+    # Simulate what happens during signing
+    snapshot_after_signing = copy.deepcopy(snapshot_before_signing)
+    snapshot_after_signing["reviewer"]["signature_proof"] = "test-signature-b64"
+    snapshot_after_signing["anchor"] = {"chain": "sepolia", "tx": "0x" + "a" * 64, "chain_id": 11155111}
+    snapshot_after_signing["status"] = "active"
+    snapshot_after_signing["revocation"] = {"status": "active", "revoked_by": None, "reason": None, "ts": None}
+    snapshot_after_signing["_last_verified"] = "2025-01-15T11:00:00Z"
+    snapshot_after_signing["_exports"] = [{"ts": "2025-01-15T11:00:00Z", "by": "test"}]
+    
+    print("2. Building verification payload (AFTER signing)...")
+    verify_payload = build_signature_payload_final(snapshot_after_signing)
+    print(f"   Verification payload size: {len(verify_payload)} bytes")
+    
+    # Compare
+    print("3. Comparing payloads...")
+    payloads_match = signing_payload == verify_payload
+    size_difference = len(verify_payload) - len(signing_payload)
+    
+    print(f"   Payloads match: {payloads_match}")
+    print(f"   Size difference: {size_difference} bytes")
+    
+    if payloads_match:
+        print("\n🎉 SUCCESS: Payloads are consistent!")
+        print("   The 1-byte difference issue should be resolved.")
+        return True
+    else:
+        print("\n❌ FAILURE: Payloads are still inconsistent!")
+        print("   The 1-byte difference issue persists.")
+        return False
+
+if __name__ == "__main__":
+    test_final_fix()

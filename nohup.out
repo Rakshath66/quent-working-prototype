@@ -1,0 +1,725 @@
+INFO:     Will watch for changes in these directories: ['/Users/rakshathushetty/Desktop/quent']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [79309] using StatReload
+INFO:     Started server process [79352]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:64435 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:64437 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64441 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64441 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64441 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64441 - "POST /assess HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64443 - "POST /review/qlx-260da5fe03449a5f/viewer/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64443 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/Th1KlUDDZ5MyM_0X?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64443 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/JBA0xcC2S-hMLKU0?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64443 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/fT0uoC_trxolzjff?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64450 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64450 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64450 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64450 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64455 - "POST /review/qlx-260da5fe03449a5f/sign HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64457 - "GET /verify?snapshot_id=qlx-260da5fe03449a5f HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:64457 - "POST /review/qlx-260da5fe03449a5f/sign HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64465 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "POST /assess HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64465 - "POST /review/qlx-260da5fe03449a5f/viewer/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/Th1KlUDDZ5MyM_0X?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/JBA0xcC2S-hMLKU0?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64465 - "GET /review/viewer/page/OFvgiHi3xu07pq9NKgl0-g/fT0uoC_trxolzjff?device_id=device-12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/override HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "POST /review/qlx-260da5fe03449a5f/sign HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64472 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64474 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64474 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64474 - "POST /uploads HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64474 - "POST /assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64479 - "POST /review/qlx-a4b74a000148890d/viewer/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64479 - "GET /review/viewer/page/VF9-ovopRYzKR2zXjEJZBw/IN4hD9zixRIMLBPY?device_id=device-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64479 - "GET /review/viewer/page/VF9-ovopRYzKR2zXjEJZBw/OXG-piEa7X0x_2Og?device_id=device-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64479 - "GET /review/viewer/page/VF9-ovopRYzKR2zXjEJZBw/wTTfb-pGlKRyiqNr?device_id=device-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64484 - "POST /review/qlx-a4b74a000148890d/override HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64484 - "POST /review/qlx-a4b74a000148890d/sign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64486 - "GET /verify?snapshot_id=qlx-a4b74a000148890d HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:64488 - "GET /snapshots/qlx-a4b74a000148890d/bundle.zip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64488 - "GET /snapshots/qlx-a4b74a000148890d/bundle.zip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64488 - "GET /snapshots/qlx-a4b74a000148890d/bundle.zip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64557 - "GET /verify?snapshot_id=qlx-a4b74a000148890d HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:64557 - "GET /verify?snapshot_id=qlx-a4b74a000148890d HTTP/1.1" 422 Unprocessable Content
+WARNING:  StatReload detected changes in 'engine/extract/docx_extract.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [79352]
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+INFO:     Stopping reloader process [79309]
+INFO:     Will watch for changes in these directories: ['/Users/rakshathushetty/Desktop/quent']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [98658] using StatReload
+INFO:     Started server process [98701]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Will watch for changes in these directories: ['/Users/rakshathushetty/Desktop/quent']
+ERROR:    [Errno 48] Address already in use
+INFO:     Will watch for changes in these directories: ['/Users/rakshathushetty/Desktop/quent']
+ERROR:    [Errno 48] Address already in use
+INFO:     127.0.0.1:64830 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:64836 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+WARNING:  StatReload detected changes in 'venv/lib/python3.13/site-packages/segno/__init__.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98701]
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'venv/lib/python3.13/site-packages/cryptography/__init__.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'full_api_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'quick_signature_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'complete_verification_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'successful_verification_simulation.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_correct_sequence.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'verify_signature_fix.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'debug_viewer_session_issue.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_frontend_backend_flow.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_signature_fix.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'comprehensive_signature_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'simple_signature_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'debug_signature_issue.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'simple_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_exact_workflow.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_signature_fix.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'final_verification_test.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'debug_exact_difference.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_fix_verification.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'engine/crypto.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'engine/crypto.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'generate_keys.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_valid_keys.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'engine/crypto.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_ed25519_keys.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'generate_and_test_keys.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_new_keys.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'generate_valid_keys_manual.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'debug_signature_issue.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'test_signature_fix.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'api/main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x0000000208421f00 (most recent call first):
+  <no Python frame>
+INFO:     Stopping reloader process [98658]

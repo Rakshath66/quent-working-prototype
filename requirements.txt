@@ -1,0 +1,17 @@
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+pydantic==2.5.3
+# PyMuPDF is optional; we fallback to pdfminer on Windows / Py3.13
+# PyMuPDF==1.23.7
+pdfminer.six==20231228
+python-docx==1.1.0
+openpyxl==3.1.2
+# Pillow removed; use pure-python segno for QR
+# WeasyPrint requires system Cairo/GTK; fallback to reportlab if missing
+# WeasyPrint==60.2
+reportlab==4.0.7
+segno==1.6.1
+cryptography==41.0.7
+web3==6.10.0
+requests==2.31.0

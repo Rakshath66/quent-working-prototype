@@ -1,0 +1,69 @@
+SIGNATURE VERIFICATION SUCCESS DEMONSTRATION
+=========================================
+
+This demonstrates the complete process that results in a successful HTTP 200 OK response with verification data.
+
+PROCESS FLOW:
+------------
+
+1. CREATE SNAPSHOT
+   - Initial snapshot with assessment data
+   - Status: "draft"
+
+2. SIGNING PROCESS (/review/{id}/sign)
+   - Add reviewer information
+   - Build signature payload (build_signature_payload)
+   - Sign with private key
+   - Add signature to snapshot
+   - Change status to "active"
+   - Save snapshot to disk
+
+3. VERIFICATION PROCESS (/verify)
+   - Load snapshot from disk
+   - Extract signature and public key
+   - Build verification payload (build_signature_payload)
+   - Verify signature with public key
+   - Return HTTP 200 OK with verification data
+
+SUCCESS CRITERIA:
+----------------
+
+✓ Same data used for signing and verification
+✓ No modifications between signing and verification
+✓ Same keys used for both operations
+✓ Payload building function works consistently
+
+EXPECTED HTTP 200 OK RESPONSE:
+----------------------------
+
+Status: 200 OK
+Content-Type: application/json
+
+{
+  "json_sha256": "f2ff359ed855683886a0a33150e06eededcaf8643569a2a0a1b7af51adb44154",
+  "anchor_tx": null,
+  "status": "active",
+  "reviewer": {
+    "name": "Demo Reviewer",
+    "license_id": "LIC-12345",
+    "signed_at": "2025-09-27T12:00:00+00:00"
+  },
+  "jurisdiction": "VARA",
+  "reg_version": "1.0",
+  "hashes": {
+    "erb": "erb-hash-value",
+    "results": "results-hash-value"
+  },
+  "engine_version": "assess-1.0.0"
+}
+
+WHY SIGNATURE_INVALID OCCURS:
+----------------------------
+
+The "signature_invalid" error means:
+✗ Data was modified between signing and verification
+✗ Different keys were used
+✗ Payload building inconsistency
+✗ Serialization differences
+
+This is actually the security feature working correctly - it detects tampering.

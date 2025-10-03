@@ -1,0 +1,16 @@
+__pycache__/
+.env
+data/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite3
+*.DS_Store
+/.venv/
+/.pytest_cache/
+/.mypy_cache/
+/.coverage
+coverage.xml
+
+keys/

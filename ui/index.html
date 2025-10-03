@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quentlex PoC Console</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #f8fafc; }
+    section { margin-bottom: 24px; padding: 16px; border: 1px solid #334155; border-radius: 8px; background: #1e293b; }
+    label { display: block; margin-bottom: 8px; }
+    input, button, textarea { width: 100%; padding: 8px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; }
+    button { cursor: pointer; }
+    pre { white-space: pre-wrap; background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid #475569; max-height: 240px; overflow-y: auto; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    .hidden { display: none; }
+    img { max-width: 100%; border: 1px solid #1e293b; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Quentlex Freeze & Sign — Demo Console</h1>
+  <section>
+    <h2>1. Upload founder pack</h2>
+    <label>Whitepaper (PDF): <input type="file" id="file-whitepaper" accept="application/pdf" /></label>
+    <label>Tokenomics (PDF/XLSX): <input type="file" id="file-tokenomics" accept="application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></label>
+    <label>AML/KYC (DOCX): <input type="file" id="file-aml" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document" /></label>
+    <button id="btn-upload">Upload Files</button>
+    <pre id="upload-log"></pre>
+  </section>
+
+  <section>
+    <h2>2. Assess</h2>
+    <label>Jurisdiction:
+      <input type="text" id="jurisdiction" value="VARA" />
+    </label>
+    <label>Regulation version:
+      <input type="text" id="reg_version" value="v1.0" />
+    </label>
+    <label>Engine version:
+      <input type="text" id="engine_version" value="assess-1.0.0" />
+    </label>
+    <button id="btn-assess">Run Assess</button>
+    <pre id="assess-log"></pre>
+  </section>
+
+  <section>
+    <h2>3. Viewer</h2>
+    <label>Reviewer name:
+      <input type="text" id="reviewer_name" value="Demo Reviewer" />
+    </label>
+    <label>Device id:
+      <input type="text" id="device_id" value="device-1" />
+    </label>
+    <button id="btn-viewer">Start Viewer Session</button>
+    <div id="viewer-images"></div>
+    <pre id="viewer-log"></pre>
+  </section>
+
+  <section>
+    <h2>4. Overrides</h2>
+    <label>Obligation ID:
+      <input type="text" id="override-obligation" placeholder="VARA-001" />
+    </label>
+    <label>New status:
+      <input type="text" id="override-status" placeholder="pass|fail|n/a" />
+    </label>
+    <label>Reason (<=200 chars):
+      <input type="text" id="override-reason" />
+    </label>
+    <button id="btn-override">Submit Override</button>
+    <pre id="override-log"></pre>
+  </section>
+
+  <section>
+    <h2>5. Sign</h2>
+    <label>Name:
+      <input type="text" id="sign-name" value="Demo Reviewer" />
+    </label>
+    <label>License ID:
+      <input type="text" id="sign-license" value="DEV-123" />
+    </label>
+    <button id="btn-sign">Sign Snapshot</button>
+    <pre id="sign-log"></pre>
+  </section>
+
+  <section>
+    <h2>6. Verify</h2>
+    <button id="btn-verify">Call /verify</button>
+    <pre id="verify-log"></pre>
+  </section>
+
+  <section>
+    <h2>7. Bundle Download</h2>
+    <a id="bundle-link" class="hidden" href="#" download>Download bundle.zip</a>
+  </section>
+
+  <script>
+    const state = {
+      files: {},
+      hashes: {},
+      snapshotId: null,
+      sessionId: null,
+      keyOverrides: 0
+    };
+
+    async function uploadFile(id, key) {
+      const fileInput = document.getElementById(id);
+      if (!fileInput.files.length) throw new Error(`Missing ${key}`);
+      const file = fileInput.files[0];
+      const form = new FormData();
+      form.append('file', file);
+      const res = await fetch('/uploads', { method: 'POST', body: form });
+      if (!res.ok) throw new Error(`Upload failed: ${await res.text()}`);
+      const data = await res.json();
+      state.hashes[key] = data.sha256;
+      state.files[key] = file.name;
+      return data.sha256;
+    }
+
+    document.getElementById('btn-upload').onclick = async () => {
+      const log = document.getElementById('upload-log');
+      log.textContent = 'Uploading...';
+      try {
+        await uploadFile('file-whitepaper', 'whitepaper.pdf');
+        await uploadFile('file-tokenomics', 'tokenomics.xlsx');
+        await uploadFile('file-aml', 'aml_kyc_policy.docx');
+        log.textContent = JSON.stringify(state.hashes, null, 2);
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+
+    document.getElementById('btn-assess').onclick = async () => {
+      const log = document.getElementById('assess-log');
+      log.textContent = 'Assessing...';
+      const payload = {
+        jurisdiction: document.getElementById('jurisdiction').value,
+        reg_version: document.getElementById('reg_version').value,
+        engine_version: document.getElementById('engine_version').value,
+        input_hashes: Object.entries(state.hashes).map(([filename, sha256]) => ({ filename, sha256 })),
+        flags: { stablecoin: false, custody: false, shariah: false, sanctions: false }
+      };
+      try {
+        const res = await fetch('/assess', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const body = await res.json();
+        if (res.status === 409) {
+          log.textContent = 'Duplicate assess (409) — check existing snapshot_id in server logs.';
+        } else if (!res.ok) {
+          log.textContent = JSON.stringify(body, null, 2);
+        } else {
+          state.snapshotId = body.snapshot_id;
+          log.textContent = JSON.stringify(body.draft_snapshot.outcomes, null, 2);
+        }
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+
+    document.getElementById('btn-viewer').onclick = async () => {
+      const log = document.getElementById('viewer-log');
+      const images = document.getElementById('viewer-images');
+      images.innerHTML = '';
+      log.textContent = 'Starting viewer...';
+      if (!state.snapshotId) {
+        log.textContent = 'Run assess first.';
+        return;
+      }
+      try {
+        const res = await fetch(`/review/${state.snapshotId}/viewer/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reviewer_name: document.getElementById('reviewer_name').value,
+            device_id: document.getElementById('device_id').value
+          })
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          log.textContent = JSON.stringify(body, null, 2);
+          return;
+        }
+        state.sessionId = body.session_id;
+        log.textContent = JSON.stringify(body, null, 2);
+        for (const page of body.pages.slice(0, 3)) {
+          const imgRes = await fetch(`/review/viewer/page/${state.sessionId}/${page.token}?device_id=${encodeURIComponent(document.getElementById('device_id').value)}`);
+          if (imgRes.ok) {
+            const blob = await imgRes.blob();
+            const url = URL.createObjectURL(blob);
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `Page ${page.page_index}`;
+            images.appendChild(img);
+          }
+        }
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+
+    document.getElementById('btn-override').onclick = async () => {
+      const log = document.getElementById('override-log');
+      if (!state.snapshotId) {
+        log.textContent = 'Run assess first.';
+        return;
+      }
+      try {
+        const res = await fetch(`/review/${state.snapshotId}/override`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            obligation_id: document.getElementById('override-obligation').value,
+            to_status: document.getElementById('override-status').value,
+            reason: document.getElementById('override-reason').value,
+            reviewer_name: document.getElementById('reviewer_name').value
+          })
+        });
+        const body = await res.json();
+        log.textContent = JSON.stringify(body, null, 2);
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+
+    document.getElementById('btn-sign').onclick = async () => {
+      const log = document.getElementById('sign-log');
+      if (!state.snapshotId) {
+        log.textContent = 'Run assess first.';
+        return;
+      }
+      try {
+        const res = await fetch(`/review/${state.snapshotId}/sign`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('sign-name').value,
+            license_id: document.getElementById('sign-license').value
+          })
+        });
+        const body = await res.json();
+        if (res.ok) {
+          log.textContent = JSON.stringify(body, null, 2);
+          const link = document.getElementById('bundle-link');
+          link.href = `/snapshots/${state.snapshotId}/bundle.zip`;
+          link.textContent = 'Download bundle.zip';
+          link.classList.remove('hidden');
+        } else {
+          log.textContent = JSON.stringify(body, null, 2);
+        }
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+
+    document.getElementById('btn-verify').onclick = async () => {
+      const log = document.getElementById('verify-log');
+      if (!state.snapshotId) {
+        log.textContent = 'Run assess first.';
+        return;
+      }
+      try {
+        const res = await fetch(`/verify?snapshot_id=${encodeURIComponent(state.snapshotId)}`);
+        const body = await res.json();
+        if (!res.ok) {
+          log.textContent = JSON.stringify(body, null, 2);
+        } else {
+          log.textContent = JSON.stringify(body, null, 2);
+        }
+      } catch (err) {
+        log.textContent = err;
+      }
+    };
+  </script>
+</body>
+</html>

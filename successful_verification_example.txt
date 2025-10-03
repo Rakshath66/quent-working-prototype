@@ -1,0 +1,159 @@
+# SUCCESSFUL SIGNATURE VERIFICATION EXAMPLE
+
+This document shows how signature verification should work to return HTTP 200 OK with verification data.
+
+## Complete Process Flow
+
+### 1. Load Keys
+```python
+from engine.crypto import load_ed25519_keys_from_env
+key_id, private_key, pubkey_b64 = load_ed25519_keys_from_env()
+```
+
+### 2. Create Snapshot
+```python
+snapshot = {
+    "snapshot_id": "qlx-a4b74a000148890d",
+    "jurisdiction": "VARA",
+    "status": "draft",
+    "reviewer": {
+        "name": "Demo Reviewer",
+        "license_id": "LIC-12345"
+    }
+}
+```
+
+### 3. Add Reviewer Information (During Signing)
+```python
+from datetime import datetime, timezone
+now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+snapshot["reviewer"] = {
+    "name": "Demo Reviewer",
+    "license_id": "LIC-12345",
+    "key_id": key_id,
+    "reviewer_pubkey": pubkey_b64,
+    "signed_at": now_iso,
+    "attestation_text": f"I, Demo Reviewer, licensed LIC-12345..."
+}
+```
+
+### 4. Build Signature Payload
+```python
+from api.main import build_signature_payload
+payload_bytes = build_signature_payload(snapshot)
+```
+
+### 5. Sign the Payload
+```python
+from engine.crypto import sign_payload
+signature_b64 = sign_payload(payload_bytes, private_key)
+```
+
+### 6. Add Signature to Snapshot
+```python
+snapshot["reviewer"]["signature_proof"] = signature_b64
+snapshot["status"] = "active"
+```
+
+### 7. Save Snapshot
+```python
+from api.main import save_snapshot
+save_snapshot(snapshot)
+```
+
+### 8. Load Snapshot for Verification
+```python
+from api.main import load_snapshot
+loaded_snapshot = load_snapshot("qlx-a4b74a000148890d")
+```
+
+### 9. Extract Signature and Public Key
+```python
+reviewer = loaded_snapshot.get("reviewer") or {}
+signature = reviewer.get("signature_proof")
+pubkey = reviewer.get("reviewer_pubkey")
+```
+
+### 10. Build Verification Payload
+```python
+verification_payload = build_signature_payload(loaded_snapshot)
+```
+
+### 11. Verify Signature
+```python
+from engine.crypto import verify_signature
+is_valid = verify_signature(verification_payload, signature, pubkey)
+```
+
+### 12. Successful HTTP 200 OK Response
+```python
+if is_valid:
+    # This is what the /verify endpoint returns
+    response = {
+        "json_sha256": "f2ff359ed855683886a0a33150e06eededcaf8643569a2a0a1b7af51adb44154",
+        "anchor_tx": None,
+        "status": "active",
+        "reviewer": {
+            "name": "Demo Reviewer",
+            "license_id": "LIC-12345",
+            "signed_at": "2025-09-27T12:00:00Z"
+        },
+        "jurisdiction": "VARA",
+        "reg_version": "1.0",
+        "hashes": {
+            "erb": "erb-hash-value",
+            "results": "results-hash-value"
+        },
+        "engine_version": "assess-1.0.0"
+    }
+    
+    # HTTP 200 OK with verification data
+    return JSONResponse(status_code=200, content=response)
+```
+
+## Key Points for Success
+
+1. **Exactly the same data** is used for signing and verification
+2. **No modifications** to the snapshot between signing and verification
+3. **The same keys** are used for both operations
+4. **The build_signature_payload function** works consistently
+5. **Payloads match exactly** - this is critical for signature verification
+
+## Expected HTTP Response
+
+When verification is successful, the `/verify` endpoint returns:
+
+Status: HTTP 200 OK
+Content-Type: application/json
+
+```json
+{
+  "json_sha256": "f2ff359ed855683886a0a33150e06eededcaf8643569a2a0a1b7af51adb44154",
+  "anchor_tx": null,
+  "status": "active",
+  "reviewer": {
+    "name": "Demo Reviewer",
+    "license_id": "LIC-12345",
+    "signed_at": "2025-09-27T12:00:00+00:00"
+  },
+  "jurisdiction": "VARA",
+  "reg_version": "1.0",
+  "hashes": {
+    "erb": "hash-value",
+    "results": "hash-value"
+  },
+  "engine_version": "assess-1.0.0"
+}
+```
+
+## Why Signature Verification Fails
+
+The "signature_invalid" error occurs when:
+
+1. **Snapshot modification** - The snapshot is changed between signing and verification
+2. **Payload mismatch** - What gets signed is different from what gets verified
+3. **Key mismatch** - Different keys are used for signing and verification
+4. **Serialization issues** - JSON canonicalization produces different results
+
+The signature verification is working correctly as a security feature - it's detecting tampering or inconsistencies in the data.

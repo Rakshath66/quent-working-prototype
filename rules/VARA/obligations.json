@@ -1,0 +1,61 @@
+[
+  {"id": "VARA-001", "title": "Risk Factors present (≥500 chars)",
+   "source": ["whitepaper"],
+   "predicate": {"type": "has_section", "pattern": "risk\\s*factors", "min_chars": 500}},
+
+  {"id": "VARA-002", "title": "Banned phrases absent",
+   "source": ["whitepaper"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["guaranteed","risk-free","cannot lose","assured returns"]}},
+
+  {"id": "VARA-003", "title": "Governance present (≥300 chars)",
+   "source": ["whitepaper"],
+   "predicate": {"type": "has_section", "pattern": "governance|dao\\s*governance", "min_chars": 300}},
+
+  {"id": "VARA-004", "title": "Token supply consistency (±1%)",
+   "source": ["whitepaper","tokenomics"],
+   "predicate": {"type": "cross_doc_numeric_equal", "key": "total supply", "tolerance_pct": 1.0}},
+
+  {"id": "VARA-005", "title": "AML/KYC phrases present",
+   "source": ["aml"],
+   "predicate": {"type": "contains_phrases_all", "phrases": ["Anti-Money Laundering", "Know Your Customer"]}},
+
+  {"id": "VARA-006", "title": "Vesting schedule disclosed (≥200 chars)",
+   "source": ["whitepaper","tokenomics"],
+   "predicate": {"type": "table_or_section_present", "pattern": "vesting|lockup|schedule", "min_chars": 200}},
+
+  {"id": "VARA-007", "title": "Use-of-proceeds sums to 100% (±0.5%)",
+   "source": ["whitepaper"],
+   "predicate": {"type": "sum_to_100_percent", "tolerance_pct": 0.5}},
+
+  {"id": "VARA-008", "title": "Custody statement present (mentions custodian + hot/cold %)",
+   "source": ["whitepaper","aml"],
+   "predicate": {"type": "contains_phrases_all", "phrases": ["custody", "hot", "cold", "%"]}},
+
+  {"id": "VARA-009", "title": "Jurisdiction/entity disclosure present",
+   "source": ["whitepaper","aml"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["LLC","Ltd","Inc","UAE","Dubai","United States","USA","United Kingdom","UK"]}},
+
+  {"id": "VARA-010", "title": "Conflict-of-interest / allocations disclosed",
+   "source": ["whitepaper","tokenomics"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["conflict of interest","allocation","team allocation","founder allocation"]}},
+
+  {"id": "VARA-011", "title": "Stablecoin or peg mention flagged",
+   "source": ["whitepaper","tokenomics"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["stablecoin","peg","pegged"]}},
+
+  {"id": "VARA-012", "title": "Marketing tempered: no ROI promises + forward-looking disclaimer",
+   "source": ["whitepaper"],
+   "predicate": {"type": "contains_phrases_all", "phrases": ["forward-looking","not a guarantee","may vary","actual results"]}},
+
+  {"id": "VARA-013", "title": "Risk of loss disclaimer present",
+   "source": ["whitepaper"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["risk of loss","lose all","capital at risk"]}},
+
+  {"id": "VARA-014", "title": "Sanctions screening / OFAC reference present",
+   "source": ["aml"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["OFAC","sanctions","United Nations"]}},
+
+  {"id": "VARA-015", "title": "Complaint handling / contact present",
+   "source": ["aml","whitepaper"],
+   "predicate": {"type": "contains_phrases_any", "phrases": ["complaint","support","contact","@","helpdesk","portal"]}}
+]

@@ -1,0 +1,10 @@
+{
+  "jurisdiction": "VARA",
+  "reg_version": "v1.0",
+  "input_hashes": [
+    {"filename": "whitepaper.pdf", "sha256": "deadbeef"},
+    {"filename": "tokenomics.pdf", "sha256": "beadfeed"}
+  ],
+  "flags": {"stablecoin": false, "custody": false, "shariah": false, "sanctions": false},
+  "engine_version": "assess-1.0.0"
+}
